@@ -14,6 +14,11 @@ Optional:
         - asn (required)
         - bgp_peering_address (required)
         - peer_weight (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -28,6 +33,12 @@ EOT
       asn                 = number
       bgp_peering_address = string
       peer_weight         = optional(number)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
